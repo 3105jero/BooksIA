@@ -1,0 +1,224 @@
+:root {
+    --primary-gradient: linear-gradient(135deg, #814f2e 0%, #a67c52 100%);
+    --bg-dark: #0f0d0b;
+    --glass-bg: rgba(60, 42, 33, 0.4);
+    --glass-border: rgba(212, 175, 55, 0.2);
+    --text-main: #f5f5dc;
+    /* Parchment white */
+    --text-muted: #a67c52;
+    --accent-gold: #d4af37;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image:
+        radial-gradient(at 0% 0%, rgba(129, 79, 46, 0.2) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(60, 42, 33, 0.4) 0px, transparent 50%);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    overflow: hidden;
+}
+
+.chat-container {
+    width: 90%;
+    max-width: 1000px;
+    height: 85vh;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Header */
+.chat-header {
+    padding: 20px 30px;
+    border-bottom: 2px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--accent-gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-gold);
+}
+
+.chat-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    font-family: 'Playfair Display', serif;
+    color: var(--accent-gold);
+}
+
+/* Messages Area */
+.messages-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--glass-border) transparent;
+}
+
+.messages-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.messages-area::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 10px;
+}
+
+.message {
+    max-width: 70%;
+    padding: 12px 20px;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    position: relative;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.received {
+    align-self: flex-start;
+    background: linear-gradient(to bottom, #f5f5dc, #e8e8c8);
+    border: 2px solid var(--accent-gold);
+    border-bottom-left-radius: 4px;
+    color: #2c1810;
+    font-family: 'Playfair Display', serif;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.message.received::before {
+    content: '📜 Asistente Literario';
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    color: #814f2e;
+    letter-spacing: 1px;
+}
+
+.message.sent {
+    align-self: flex-end;
+    background: #1a1a1a;
+    color: #dcdcdc;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+    transform: rotate(0.5deg);
+    /* Efecto nota pegada */
+}
+
+.message.sent::before {
+    content: '🖊️ Mi Nota';
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    display: block;
+}
+
+.message-info {
+    font-size: 0.75rem;
+    margin-top: 5px;
+    opacity: 0.7;
+    display: block;
+}
+
+/* Input Area */
+.input-area {
+    padding: 25px 30px;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid var(--glass-border);
+}
+
+.message-form {
+    display: flex;
+    gap: 15px;
+}
+
+.input-wrapper {
+    flex: 1;
+    position: relative;
+}
+
+input[type="text"] {
+    width: 100%;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 14px 20px;
+    color: white;
+    outline: none;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+input[type="text"]:focus {
+    border-color: #6366f1;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+button {
+    background: var(--primary-gradient);
+    border: none;
+    border-radius: 14px;
+    padding: 0 25px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: translateY(0);
+}

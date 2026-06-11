@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Bot | Sala Principal</title>
+    <link rel="stylesheet" th:href="@{/css/chat.css}">
+    <!-- Google Fonts: Inter and Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="chat-container">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="status-dot"></div>
+            <h1>Biliómano Chat</h1>
+        </header>
+
+        <!-- Messages Area -->
+        <main class="messages-area" id="messagesArea">
+            <!-- Mensaje de bienvenida (ejemplo) -->
+            <div class="message received">
+                Hola, ¿en qué puedo ayudarte hoy?
+                <span class="message-info">Bot • 10:30 AM</span>
+            </div>
+
+            <!-- Los mensajes se renderizarán aquí dinámicamente -->
+            <div th:each="msg : ${mensajes}"
+                th:classappend="${msg.usuario == 'Yo'} ? 'message sent' : 'message received'">
+                <span th:text="${msg.contenido}">Contenido del mensaje</span>
+                <span class="message-info" th:text="${msg.timestamp}">10:31 AM</span>
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <footer class="input-area">
+            <form class="message-form" th:action="@{/chat/enviar}" method="post">
+                <div class="input-wrapper">
+                    <input type="text" name="mensaje" id="messageInput" placeholder="Escribe un mensaje..." required
+                        autocomplete="off">
+                </div>
+                <button type="submit">
+                    <span>Enviar</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </form>
+        </footer>
+    </div>
+
+    <script>
+        // Auto-scroll al final al cargar y al enviar mensajes
+        const messagesArea = document.getElementById('messagesArea');
+        messagesArea.scrollTop = messagesArea.scrollHeight;
+    </script>
+</body>
+
+</html>
